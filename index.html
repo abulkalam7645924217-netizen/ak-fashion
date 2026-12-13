@@ -3,240 +3,518 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AK FASHION | Online Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="AK FASHION - Shop men's clothing, women's clothing, shoes, watches, bags and accessories.">
+<title>AK FASHION | Premium Online Store</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root{
+--black:#111;
+--gold:#c9a64b;
+--cream:#f8f5ee;
+--white:#fff;
+--gray:#777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#222;background:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.topbar{
+background:#111;color:#fff;text-align:center;
+padding:9px;font-size:12px;letter-spacing:1px
+}
+header{
+background:#fff;padding:18px 5%;
+display:flex;align-items:center;
+justify-content:space-between;gap:12px;
+border-bottom:1px solid #eee
+}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--gold)}
+.header-actions{display:flex;gap:15px}
+.header-actions button{
+border:0;background:none;font-size:21px
+}
+nav{
+background:#111;color:white;padding:15px;
+display:flex;justify-content:center;gap:27px;
+flex-wrap:wrap;font-size:14px
+}
+nav a:hover{color:var(--gold)}
+
+.hero{
+min-height:430px;background:
+linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.15)),
+url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1500')
+center/cover;
+display:flex;align-items:center;padding:50px 8%;
+color:white
+}
+.hero-content{max-width:500px}
+.hero small{color:var(--gold);letter-spacing:4px}
+.hero h1{font-size:48px;margin:18px 0;line-height:1.15}
+.hero p{line-height:1.7;color:#eee;margin-bottom:25px}
+.gold-btn{
+background:var(--gold);border:0;padding:14px 25px;
+font-weight:bold;display:inline-block;color:#111
+}
+.section{padding:55px 5%}
+.heading{text-align:center;margin-bottom:30px}
+.heading small{color:#aa8838;letter-spacing:3px}
+.heading h2{font-size:30px;margin-top:10px}
+.categories{
+display:grid;grid-template-columns:repeat(6,1fr);gap:14px
+}
+.category{
+border:0;background:var(--cream);padding:22px 5px;
+text-align:center;border-radius:8px;font-weight:bold
+}
+.category span{display:block;font-size:28px;margin-bottom:10px}
+.category.active,.category:hover{background:#111;color:white}
+
+.shop-tools{
+display:flex;gap:10px;flex-wrap:wrap;
+justify-content:space-between;margin-bottom:22px
+}
+.shop-tools input,.shop-tools select{
+padding:12px;border:1px solid #ddd;border-radius:5px;
+background:white;min-width:0
+}
+.shop-tools input{flex:1;min-width:170px}
+.products{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:20px
+}
+.card{
+background:white;border:1px solid #eee;
+border-radius:8px;overflow:hidden;position:relative
+}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card-body{padding:14px}
+.card h3{font-size:15px;margin:8px 0}
+.card .category-name{color:#888;font-size:12px}
+.price{font-weight:bold;color:#a17b24;margin:10px 0}
+.card-buttons{display:flex;gap:7px}
+.add-btn{
+background:#111;color:white;border:0;
+padding:11px;flex:1;font-size:12px;font-weight:bold
+}
+.wish-btn{
+background:#f5f1e8;border:0;padding:9px;font-size:19px
+}
+.sale{
+position:absolute;top:10px;left:10px;
+background:#111;color:white;padding:6px 9px;font-size:11px
+}
+.no-results{text-align:center;padding:35px;grid-column:1/-1}
+
+.banner{
+background:#151515;color:white;text-align:center;padding:50px 15px
+}
+.banner h2{font-size:28px;margin:10px}
+.banner p{color:#ccc;margin:12px}
+
+.cart-section{background:var(--cream)}
+.cart-box{max-width:800px;margin:auto;background:white;
+padding:22px;border-radius:10px}
+.cart-item{
+display:flex;align-items:center;gap:12px;
+padding:13px 0;border-bottom:1px solid #eee
+}
+.cart-item img{width:65px;height:70px;object-fit:cover}
+.cart-info{flex:1}
+.cart-info h4{font-size:14px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{padding:4px 10px;border:1px solid #ddd;background:white}
+.remove{border:0;background:white;color:#b22;padding:8px}
+.cart-total{text-align:right;font-size:21px;font-weight:bold;margin:22px 0}
+.customer input,.customer textarea{
+width:100%;padding:13px;margin:7px 0;
+border:1px solid #ddd;border-radius:5px
+}
+.customer textarea{min-height:85px;resize:vertical}
+.checkout{
+width:100%;background:#168b48;color:white;
+border:0;padding:15px;font-weight:bold;border-radius:5px
+}
+.empty{text-align:center;color:#777;padding:20px}
+
+.benefits{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:15px;text-align:center
+}
+.benefit{padding:20px;background:var(--cream);border-radius:7px}
+.benefit span{font-size:27px}
+.benefit h3{margin:10px;font-size:15px}
+.benefit p{font-size:12px;color:#777}
+
+footer{background:#111;color:white;padding:45px 6% 20px}
+.footer-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:30px
+}
+footer h3{margin-bottom:15px;color:var(--gold)}
+footer p,footer a{font-size:13px;color:#ccc;line-height:2}
+.social{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.social a{border:1px solid #555;padding:9px;border-radius:5px}
+.copyright{
+border-top:1px solid #444;margin-top:30px;
+padding-top:18px;text-align:center;color:#aaa;font-size:12px
+}
+.whatsapp-float{
+position:fixed;bottom:20px;right:16px;
+background:#168b48;color:white;padding:13px 17px;
+border-radius:30px;z-index:10;font-weight:bold;
+box-shadow:0 3px 12px #999
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f8f8f8;
-  color: #222;
+@media(max-width:750px){
+.hero{min-height:350px}
+.hero h1{font-size:35px}
+.categories{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card img{height:165px}
+.card-body{padding:10px}
+.section{padding:38px 4%}
+.heading h2{font-size:24px}
+.footer-grid{grid-template-columns:1fr 1fr}
+nav{gap:15px;font-size:12px}
 }
-
-header {
-  background: #111;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-header h1 {
-  letter-spacing: 3px;
-}
-
-header p {
-  color: #d4af37;
-  margin-top: 6px;
-}
-
-nav {
-  background: #222;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  padding: 15px 8px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.hero {
-  background: linear-gradient(120deg,#171717,#555);
-  color: white;
-  text-align: center;
-  padding: 65px 15px;
-}
-
-.hero h2 {
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.hero p {
-  margin-bottom: 22px;
-}
-
-.hero button {
-  background: #d4af37;
-  border: none;
-  padding: 13px 25px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.section {
-  padding: 30px 15px;
-}
-
-.section h2 {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  max-width: 900px;
-  margin: auto;
-}
-
-.product {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px #ddd;
-  text-align: center;
-  padding-bottom: 15px;
-}
-
-.product img {
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
-}
-
-.product h3 {
-  margin: 12px 5px;
-  font-size: 16px;
-}
-
-.price {
-  color: #a47c13;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-.product button {
-  background: #111;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.cart {
-  text-align: center;
-  padding: 20px;
-  background: white;
-  margin: 20px 15px;
-  border-radius: 10px;
-}
-
-footer {
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 25px;
-  margin-top: 25px;
-}
-
-@media(min-width:650px) {
-  .products {
-    grid-template-columns: repeat(4,1fr);
-  }
+@media(max-width:380px){
+.logo{font-size:21px}
+.hero h1{font-size:29px}
+.categories{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 
 <body>
 
+<div class="topbar">
+WELCOME TO AK FASHION | YOUR STYLE, YOUR IDENTITY
+</div>
+
 <header>
-  <h1>AK FASHION</h1>
-  <p>YOUR STYLE. YOUR IDENTITY.</p>
+<a href="#" class="logo">AK <span>FASHION</span></a>
+<div class="header-actions">
+<button onclick="document.getElementById('products').scrollIntoView()">🔍</button>
+<button onclick="document.getElementById('wishlist').scrollIntoView()">♡</button>
+<button onclick="document.getElementById('cart').scrollIntoView()">🛒 <span id="cartCount">0</span></button>
+</div>
 </header>
 
 <nav>
-  <a href="#">Home</a>
-  <a href="#men">Men</a>
-  <a href="#women">Women</a>
-  <a href="#products">Products</a>
-  <a href="#cart">Cart 🛒</a>
+<a href="#">HOME</a>
+<a href="#categories">CATEGORIES</a>
+<a href="#products">SHOP</a>
+<a href="#wishlist">WISHLIST</a>
+<a href="#cart">MY CART</a>
+<a href="#contact">CONTACT</a>
 </nav>
 
 <section class="hero">
-  <h2>NEW FASHION COLLECTION</h2>
-  <p>Discover Your Perfect Style</p>
-  <button onclick="document.getElementById('products').scrollIntoView()">
-    SHOP NOW
-  </button>
+<div class="hero-content">
+<small>NEW SEASON COLLECTION</small>
+<h1>STYLE THAT DEFINES YOU.</h1>
+<p>Discover fashion that matches your personality.
+Explore our latest collection of clothing,
+shoes, watches, bags and accessories.</p>
+<a class="gold-btn" href="#products">SHOP COLLECTION →</a>
+</div>
+</section>
+
+<section class="section" id="categories">
+<div class="heading">
+<small>EXPLORE OUR STORE</small>
+<h2>SHOP BY CATEGORY</h2>
+</div>
+<div class="categories" id="categoryButtons"></div>
 </section>
 
 <section class="section" id="products">
-  <h2>OUR COLLECTION</h2>
+<div class="heading">
+<small>FRESH COLLECTION</small>
+<h2>OUR PRODUCTS</h2>
+</div>
 
-  <div class="products">
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-shirt">
-      <h3>Classic T-Shirt</h3>
-      <p class="price">₹499</p>
-      <button onclick="addCart('Classic T-Shirt',499)">Add to Cart</button>
-    </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="Jeans">
-      <h3>Men Jeans</h3>
-      <p class="price">₹899</p>
-      <button onclick="addCart('Men Jeans',899)">Add to Cart</button>
-    </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500" alt="Jacket">
-      <h3>Fashion Jacket</h3>
-      <p class="price">₹1299</p>
-      <button onclick="addCart('Fashion Jacket',1299)">Add to Cart</button>
-    </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=500" alt="Fashion">
-      <h3>Stylish Outfit</h3>
-      <p class="price">₹699</p>
-      <button onclick="addCart('Stylish Outfit',699)">Add to Cart</button>
-    </div>
-
-  </div>
+<div class="shop-tools">
+<input id="search" placeholder="Search products..." oninput="renderProducts()">
+<select id="sort" onchange="renderProducts()">
+<option value="default">Sort Products</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+</div>
+<div class="products" id="productList"></div>
 </section>
 
-<section class="cart" id="cart">
-  <h2>🛒 MY CART</h2>
-  <p id="cartItems">Your cart is empty.</p>
-  <h3 id="total">Total: ₹0</h3>
+<section class="banner">
+<small style="color:#d4af37;letter-spacing:3px">AK FASHION SPECIAL</small>
+<h2>FASHION IS YOUR IDENTITY</h2>
+<p>Find your style. Make your statement.</p>
+<a href="#products" class="gold-btn">EXPLORE NOW</a>
 </section>
 
-<footer>
-  <h2>AK FASHION</h2>
-  <p>Thank you for visiting our store!</p>
-  <p>© 2026 AK FASHION</p>
+<section class="section" id="wishlist">
+<div class="heading">
+<small>YOUR FAVOURITES</small>
+<h2>MY WISHLIST ♡</h2>
+</div>
+<div class="products" id="wishList"></div>
+</section>
+
+<section class="section cart-section" id="cart">
+<div class="heading">
+<small>READY TO ORDER?</small>
+<h2>YOUR SHOPPING CART</h2>
+</div>
+<div class="cart-box">
+<div id="cartItems"></div>
+<div class="cart-total" id="total">Total: ₹0</div>
+
+<div class="customer">
+<h3>DELIVERY DETAILS</h3>
+<input id="name" placeholder="Full Name">
+<input id="phone" type="tel" placeholder="Mobile Number">
+<textarea id="address" placeholder="Full Delivery Address"></textarea>
+<button class="checkout" onclick="checkout()">
+ORDER ON WHATSAPP
+</button>
+<p style="font-size:11px;color:#777;margin-top:10px">
+Your order details will open in WhatsApp for confirmation.
+</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>SHOP WITH CONFIDENCE</small>
+<h2>WHY AK FASHION?</h2>
+</div>
+<div class="benefits">
+<div class="benefit"><span>👗</span><h3>Latest Fashion</h3><p>Explore new styles.</p></div>
+<div class="benefit"><span>💬</span><h3>Easy Ordering</h3><p>Order through WhatsApp.</p></div>
+<div class="benefit"><span>✨</span><h3>Style & Choice</h3><p>Find your favourite look.</p></div>
+</div>
+</section>
+
+<footer id="contact">
+<div class="footer-grid">
+<div>
+<h3>AK FASHION</h3>
+<p>YOUR STYLE. YOUR IDENTITY.</p>
+<p>Your destination for fashion, style and everyday accessories.</p>
+</div>
+<div>
+<h3>QUICK LINKS</h3>
+<p><a href="#products">Shop Products</a></p>
+<p><a href="#categories">Categories</a></p>
+<p><a href="#cart">Shopping Cart</a></p>
+</div>
+<div>
+<h3>FOLLOW US</h3>
+<div class="social">
+<a href="https://www.instagram.com/kaniz_fatima77424?fqnt=MWpvNW9lMGoyM2QwcQ==" target="_blank">Instagram</a>
+<a href="https://www.facebook.com/share/1EGcVmcTwH/" target="_blank">Facebook</a>
+<a href="https://t.me/vipabulkalam_official" target="_blank">Telegram</a>
+</div>
+</div>
+</div>
+<div class="copyright">
+© 2026 AK FASHION. All Rights Reserved.
+</div>
 </footer>
 
+<a class="whatsapp-float" href="#cart">🛒 SHOP NOW</a>
+
 <script>
-let cart = [];
-let total = 0;
+/* STORE SETTINGS */
+const STORE={
+whatsapp:"91XXXXXXXXXX"
+};
 
-function addCart(name, price) {
-  cart.push({name,price});
-  total += price;
+/* SAMPLE PRODUCTS - Change names and prices to your real stock */
+const products=[
+{id:1,name:"Classic White T-Shirt",category:"Men's Clothes",price:499,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{id:2,name:"Men's Denim Jeans",category:"Men's Clothes",price:899,image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"},
+{id:3,name:"Men's Jacket",category:"Men's Clothes",price:1299,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"},
+{id:4,name:"Women's Outfit",category:"Women's Clothes",price:799,image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"},
+{id:5,name:"Women's Dress",category:"Women's Clothes",price:999,image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600"},
+{id:6,name:"Casual Shoes",category:"Shoes",price:1199,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:7,name:"Sports Sneakers",category:"Shoes",price:1499,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:8,name:"Classic Watch",category:"Watches",price:1499,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{id:9,name:"Premium Watch",category:"Watches",price:1999,image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600"},
+{id:10,name:"Ladies Handbag",category:"Bags",price:899,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+{id:11,name:"Fashion Backpack",category:"Bags",price:1099,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+{id:12,name:"Fashion Accessories",category:"Accessories",price:399,image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"}
+];
 
-  document.getElementById("cartItems").innerHTML =
-    cart.map(item => item.name + " - ₹" + item.price).join("<br>");
+const categories=[
+{name:"All",icon:"✨"},
+{name:"Men's Clothes",icon:"👔"},
+{name:"Women's Clothes",icon:"👗"},
+{name:"Shoes",icon:"👟"},
+{name:"Watches",icon:"⌚"},
+{name:"Bags",icon:"👜"},
+{name:"Accessories",icon:"💍"}
+];
 
-  document.getElementById("total").innerText =
-    "Total: ₹" + total;
+let selected="All";
+let cart=JSON.parse(localStorage.getItem("akCart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("akWish")||"[]");
+
+function save(){
+localStorage.setItem("akCart",JSON.stringify(cart));
+localStorage.setItem("akWish",JSON.stringify(wishlist));
 }
+
+function renderCategories(){
+document.getElementById("categoryButtons").innerHTML=
+categories.map(c=>`
+<button class="category ${selected===c.name?'active':''}"
+onclick="chooseCategory('${c.name}')">
+<span>${c.icon}</span>${c.name}
+</button>`).join("");
+}
+
+function chooseCategory(name){
+selected=name;
+renderCategories();
+renderProducts();
+document.getElementById("products").scrollIntoView();
+}
+
+function productCard(p){
+return `
+<article class="card">
+<span class="sale">AK FASHION</span>
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<div class="card-body">
+<div class="category-name">${p.category}</div>
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}</div>
+<div class="card-buttons">
+<button class="add-btn" onclick="addCart(${p.id})">ADD TO CART</button>
+<button class="wish-btn" onclick="toggleWish(${p.id})">
+${wishlist.includes(p.id)?"♥":"♡"}
+</button>
+</div>
+</div>
+</article>`;
+}
+
+function renderProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>
+(selected==="All"||p.category===selected)&&
+p.name.toLowerCase().includes(q)
+);
+let sort=document.getElementById("sort").value;
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+document.getElementById("productList").innerHTML=
+list.length?list.map(productCard).join():
+'<div class="no-results">No products found.</div>';
+}
+
+function addCart(id){
+let item=cart.find(p=>p.id===id);
+if(item)item.qty++;
+else cart.push({...products.find(p=>p.id===id),qty:1});
+save();renderCart();
+alert("Product added to your cart!");
+}
+
+function changeQty(id,change){
+let item=cart.find(p=>p.id===id);
+if(!item)return;
+item.qty+=change;
+if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+save();renderCart();
+}
+
+function renderCart(){
+let box=document.getElementById("cartItems");
+if(!cart.length){
+box.innerHTML='<div class="empty">Your cart is empty.</div>';
+}else{
+box.innerHTML=cart.map(p=>`
+<div class="cart-item">
+<img src="${p.image}" alt="">
+<div class="cart-info">
+<h4>${p.name}</h4>
+<strong>₹${p.price}</strong>
+<div class="qty">
+<button onclick="changeQty(${p.id},-1)">−</button>
+${p.qty}
+<button onclick="changeQty(${p.id},1)">+</button>
+</div>
+</div>
+<button class="remove" onclick="changeQty(${p.id},-${p.qty})">Remove</button>
+</div>`).join("");
+}
+let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+document.getElementById("total").innerText="Total: ₹"+total;
+document.getElementById("cartCount").innerText=
+cart.reduce((s,p)=>s+p.qty,0);
+}
+
+function toggleWish(id){
+wishlist=wishlist.includes(id)?
+wishlist.filter(x=>x!==id):[...wishlist,id];
+save();renderProducts();renderWishlist();
+}
+
+function renderWishlist(){
+let list=products.filter(p=>wishlist.includes(p.id));
+document.getElementById("wishList").innerHTML=
+list.length?list.map(productCard).join():
+'<p class="no-results">No favourite products yet.</p>';
+}
+
+function checkout(){
+if(!cart.length){alert("Your cart is empty!");return;}
+
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let address=document.getElementById("address").value.trim();
+
+if(!name||!phone||!address){
+alert("Please fill all delivery details.");
+return;
+}
+if(!/^[0-9]{10,13}$/.test(phone)){
+alert("Please enter a valid mobile number.");
+return;
+}
+if(STORE.whatsapp==="918409351493"){
+alert("Store WhatsApp number has not been configured yet.");
+return;
+}
+
+let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+let message="*AK FASHION - NEW ORDER*\n\n";
+message+="Name: "+name+"\nPhone: "+phone+
+"\nAddress: "+address+"\n\n*Products:*\n";
+cart.forEach(p=>{
+message+=p.name+" x "+p.qty+" = ₹"+(p.price*p.qty)+"\n";
+});
+message+="\n*Total: ₹"+total+"*";
+window.open("https://wa.me/"+STORE.whatsapp+
+"?text="+encodeURIComponent(message),"_blank");
+}
+
+renderCategories();
+renderProducts();
+renderCart();
+renderWishlist();
 </script>
 
 </body>
-        </html>
-        
+  </html>
+                                                           
